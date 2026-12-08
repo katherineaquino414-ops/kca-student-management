@@ -38,12 +38,16 @@ class StudentForm(forms.ModelForm):
                 'placeholder': 'Enter Course'
             }),
             'year_level': forms.Select(attrs={
-                'class': 'form-select'
+                'class': 'form-select year-level-select',
+                'required': True,
             }),
         }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.fields['year_level'].choices = [('', 'Choose a year level')] + list(
+            self.fields['year_level'].choices
+        )
         for field in self.fields.values():
             field.required = True
 
